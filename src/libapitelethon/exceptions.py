@@ -1,0 +1,2 @@
+class ApiTelethonException(Exception):
+    pass
