@@ -7,10 +7,10 @@ if TYPE_CHECKING:
 
 from aiohttp import ClientSession
 
-from ..exceptions import ApiTelethonException
+from ..exceptions import ApiTelethonHttpError
 
 
-class ApiTelethon:
+class ApiTelethonBase:
     def __init__(
         self,
         protocol: Literal['http', 'https'] = 'http',
@@ -31,7 +31,7 @@ class ApiTelethon:
         else:
             error_message = data['detail'][0]['msg']
 
-        raise ApiTelethonException(error_message)
+        raise ApiTelethonHttpError(error_message)
 
     @staticmethod
     def _return_data(data: dict) -> dict:
@@ -50,28 +50,48 @@ class ApiTelethon:
                 return self._return_data(data)
 
 
-    async def ping(self) -> bool:
+    async def _ping(self) -> bool:
         url: str = self._url
         return await self._request(url)
 
-
-    async def get_user(self, uid: UserIdOrUsername) -> DictUser:
+    async def _get_user(self, uid: UserIdOrUsername) -> DictUser:
         url: str = self._url_user + str(uid)
         return await self._request(url)
 
-    async def get_user_aiogram(self, uid: UserIdOrUsername) -> DictUserAiogram:
-        url: str = self._url_user + str(uid) + '/aiogram'
+    async def _get_user_aiogram(self, uid: UserIdOrUsername) -> DictUserAiogram:
+        url: str = self._url_user + str(uid) + '/' + 'aiogram'
+        return await self._request(url)
+
+    async def _get_user_id(self, username: UserUsername) -> UserId:
+        url: str = self._url_user + username + '/' + 'id'
+        return await self._request(url)
+
+    async def _get_user_username(self, id: UserId) -> UserUsername:
+        url: str = self._url_user + str(id) + '/' + 'username'
+        return await self._request(url)
+
+    async def _get_user_usernames(self, uid: UserIdOrUsername) -> list[UserUsername]:
+        url: str = self._url_user + str(uid) + '/' + 'usernames'
         return await self._request(url)
 
 
-    async def get_user_id(self, username: UserUsername) -> UserId:
-        url: str = self._url_user + username + '/id'
-        return await self._request(url)
+    async def ping(self):
+        return await self._ping()
 
-    async def get_user_username(self, id: UserId) -> UserUsername:
-        url: str = self._url_user + str(id) + '/username'
-        return await self._request(url)
+    async def get_user(self, uid: UserIdOrUsername):
+        return await self._get_user(uid)
 
-    async def get_user_usernames(self, uid: UserIdOrUsername) -> list[UserUsername]:
-        url: str = self._url_user + str(uid) + '/usernames'
-        return await self._request(url)
+    async def get_user_aiogram(self, uid: UserIdOrUsername):
+        return await self._get_user_aiogram(uid)
+
+    async def get_user_id(self, username: UserUsername):
+        return await self._get_user_id(username)
+
+    async def get_user_username(self, id: UserId):
+        return await self._get_user_username(id)
+
+    async def get_user_usernames(self, uid: UserIdOrUsername):
+        return await self._get_user_usernames(uid)
+
+class ApiTelethon(ApiTelethonBase):
+    pass
