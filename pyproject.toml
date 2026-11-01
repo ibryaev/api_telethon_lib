@@ -1,6 +1,6 @@
 [project]
 name = "libapitelethon"
-version = "2.0"
+version = "2.2"
 description = "Асинхронный клиент для https://codeberg.org/ourempirecommunity/api_telethon"
 readme = "README.md"
 license = {text = "GPL-3.0-or-later"}
