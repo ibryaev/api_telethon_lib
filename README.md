@@ -1,6 +1,6 @@
 # LibAPITelethon
 
-Библиотека для [ourempirecommunity/api_telethon](https://codeberg.org/ourempirecommunity/api_telethon), с интеграцией с aiogram и telethon.
+Асинхронный клиент для [ourempirecommunity/api_telethon](https://codeberg.org/ourempirecommunity/api_telethon), с интеграцией с aiogram и telethon. Work in progress.
 
 ## Установка
 
