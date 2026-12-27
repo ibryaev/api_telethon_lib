@@ -1,6 +1,8 @@
-from .client.api_telethon import ApiTelethon
+from .client import ApiTelethon
+from .enums import Integrations
 
 
-__all__: tuple[str] = (
+__all__ = (
     'ApiTelethon',
+    'Integrations',
 )
