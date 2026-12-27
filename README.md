@@ -1,55 +1,68 @@
-# LibAPITelethon
+# Asynchronous client library for [API Telethon](https://github.com/ibryaev/api_telethon)
 
-Асинхронный клиент для [ourempirecommunity/api_telethon](https://codeberg.org/ourempirecommunity/api_telethon), с интеграцией с aiogram и telethon. Work in progress.
+Supports integration with telethon or aiogram.
 
-## Установка
+## Installing
 
 ```Terminal
-pip install libapitelethon
+pip install api_telethon
 ```
 
-Для установки интеграций: `libapitelethon[aiogram]`, `libapitelethon[telethon]`.
+To install integrations: `api_telethon[aiogram]`, `api_telethon[telethon]`.
 
-## Использование
+## Using
 
 ```py
 from asyncio import run
-from libapitelethon import ApiTelethon
+from api_telethon import ApiTelethon
 
 async def main() -> None:
-  th = ApiTelethon(
+  tl = ApiTelethon(
     protocol='http',
     url='127.0.0.1:8000'
   )
 
-  user_id = await th.get_user_id('monk')
-  print(user_id)
+  user_id = await tl.get_id('monk')
+  usernames = await tl.get_usernames('unbrokensociety')
+  print(user_id, usernames)
 
 if __name__ == '__main__':
   run(main())
 ```
 
-**Вывод:** `7308887716`
+**Output:** 
+```
+7308887716 ['monk', 'unbrokensociety', 'crow']
+```
 
-### С интеграцией
-
-На примере с aiogram:
+It's also work with chats:
 
 ```py
-from asyncio import run
-from libapitelethon.integrations.aiogram import ApiTelethonAiogram
+from api_telethon import ApiTelethon, Integrations
 
-async def main() -> None:
-  th = ApiTelethonAiogram(
-    protocol='http',
-    url='127.0.0.1:8000'
-  )
+  chat_username: str = '@borov_club_chat'
+  chat_id = await tl.get_id(chat_username)
+  chat = await tl.get_chat(chat_username, Integrations.TELETHON, return_raw=False)
+  print(chat_id, chat['title'])
+```
 
-  user = await th.get_user_aiogram('monk')
+**Output:** 
+```
+2206828961 BOROV Chat 18+🥷
+```
+
+### Integrations
+
+Aiogram as example:
+
+```py
+from api_telethon.integrations.aiogram import ApiTelethon
+
+  user = await tl.get_user_agm('monk')
   print(user.full_name)
-
-if __name__ == '__main__':
-  run(main())
 ```
 
-**Вывод:** `Pavel Durov`
+**Output:** 
+```
+Pavel Durov
+```
