@@ -1,6 +1,6 @@
-from .client import ApiTelethonTelethon
+from .client import ApiTelethon
 
 
-__all__: list[str] = (
-    'ApiTelethonTelethon',
+__all__ = (
+    'ApiTelethon',
 )
