@@ -5,10 +5,10 @@ Supports integration with telethon or aiogram.
 ## Installing
 
 ```Terminal
-pip install api_telethon
+pip install api-telethon
 ```
 
-To install integrations: `api_telethon[aiogram]`, `api_telethon[telethon]`.
+To install integrations: `api-telethon[aiogram]`, `api-telethon[telethon]`.
 
 ## Using
 
