@@ -1,6 +1,6 @@
 [project]
 name = "api_telethon"
-version = "3.0"
+version = "3.0.1"
 description = "Asynchronous client library for https://github.com/ibryaev/api_telethon"
 readme = "README.md"
 license = {text = "GPL-3.0-or-later"}
@@ -21,9 +21,9 @@ keywords = ["telegram", "api", "async", "client"]
 dependencies = ["aiohttp",]
 
 [project.urls]
-Homepage = "https://github.com/ibryaev/api_telethon"
-Repository = "https://github.com/ibryaev/api_telethon"
-Issues = "https://github.com/ibryaev/api_telethon/issues" 
+Homepage = "https://github.com/ibryaev/api_telethon_lib"
+Repository = "https://github.com/ibryaev/api_telethon_lib"
+Issues = "https://github.com/ibryaev/api_telethon_lib/issues" 
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
